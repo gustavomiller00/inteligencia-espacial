@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glória Sustentável — Construção Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#101713;
+    --sidebar:#17221b;
+    --panel:#1c2921;
+    --panel2:#24342a;
+    --border:#34483a;
+    --text:#f0f5ef;
+    --muted:#9cac9e;
+    --green:#8bd69b;
+    --green-dark:#315d3d;
+    --yellow:#e8c878;
+    --blue:#79b9cf;
+    --red:#e58d7c;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    min-height:100vh;
+}
+
+button,select{font:inherit}
+button{cursor:pointer}
+
+.app{display:flex;min-height:100vh}
+
+.sidebar{
+    width:240px;
+    flex-shrink:0;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
+    padding:24px 16px;
+    display:flex;
+    flex-direction:column;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:0 8px 30px;
+}
+
+.brand-icon{
+    width:40px;height:40px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:var(--green);
+    color:#183020;
+    font-size:21px;
+    font-weight:800;
+}
+
+.brand strong{font-size:14px}
+.brand small{
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+    margin-top:3px;
+}
+
+.nav-label{
+    padding:13px 10px;
+    color:#7e9181;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.3px;
+}
+
+.nav-btn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:12px;
+    margin-bottom:4px;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#aebcaf;
+    font-size:11px;
+    text-align:left;
+    transition:.2s;
+}
+
+.nav-btn span{font-size:17px;width:20px;text-align:center}
+.nav-btn:hover,.nav-btn.active{
+    background:#2a4130;
+    color:var(--green);
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+    border-top:1px solid var(--border);
+    padding:15px 10px;
+    font-size:10px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.main{
+    flex:1;
+    min-width:0;
+    max-width:1800px;
+    margin:auto;
+    padding:27px 30px 40px;
+}
+
+.mobile-header{
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.mobile-brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700}
+.mobile-brand .brand-icon{width:32px;height:32px}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:23px;
+}
+
+.topbar h1{font-size:21px}
+.topbar p{font-size:11px;color:var(--muted);margin-top:5px}
+
+.project-tag{
+    background:#293c2d;
+    color:var(--green);
+    padding:8px 12px;
+    border-radius:30px;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+.section{display:none}
+.section.active{display:block}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px;
+    margin-bottom:15px;
+}
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    min-width:0;
+}
+
+.stat-label{font-size:10px;color:var(--muted);margin-bottom:12px}
+.stat-value{font-size:25px;font-weight:800}
+.stat-foot{font-size:9px;color:var(--green);margin-top:7px}
+
+.content-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.card-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.card-heading h2{font-size:13px}
+.card-heading small{font-size:10px;color:var(--muted)}
+
+.floor-card{padding:0;overflow:hidden}
+
+.floor-header{padding:17px 18px 10px}
+
+.floor-header p{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.floor-toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    padding:0 17px 12px;
+}
+
+.tool-chip{
+    border:1px solid var(--border);
+    background:#17231b;
+    color:var(--muted);
+    padding:7px 10px;
+    border-radius:7px;
+    font-size:9px;
+}
+
+.tool-chip.active{
+    color:var(--green);
+    background:#2a4230;
+    border-color:#557c5b;
+}
+
+.plan-wrap{
+    background:#e9e9dc;
+    padding:18px;
+    overflow:hidden;
+}
+
+#floorplan{
+    display:block;
+    width:100%;
+    min-width:380px;
+    max-height:540px;
+}
+
+.room{
+    cursor:pointer;
+    transition:fill .2s;
+    stroke:#39453b;
+    stroke-width:3;
+}
+
+.room:hover{fill:#d5e8cb}
+.room.selected{fill:#b6d9ad;stroke:#39824a;stroke-width:5}
+
+.room-label{
+    fill:#364339;
+    font-size:12px;
+    font-weight:700;
+    pointer-events:none;
+    text-anchor:middle;
+}
+
+.room-area{
+    fill:#59695c;
+    font-size:9px;
+    pointer-events:none;
+    text-anchor:middle;
+}
+
+.plan-wall{stroke:#29372d;stroke-width:9;fill:none}
+.plan-thin{stroke:#465347;stroke-width:3;fill:none}
+
+.solar-panel{fill:#305c70;stroke:#244451;stroke-width:2}
+.solar-grid{stroke:#a3d5df;stroke-width:1;opacity:.8}
+
+.air-arrow{
+    stroke:#2798c4;
+    stroke-width:4;
+    fill:none;
+    stroke-dasharray:8 6;
+    marker-end:url(#airArrow);
+    animation:airflow 1.5s linear infinite;
+}
+
+@keyframes airflow{to{stroke-dashoffset:-28}}
+
+.plan-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:12px 17px;
+    border-top:1px solid var(--border);
+}
+
+.plan-legend span{font-size:9px;color:var(--muted)}
+.legend-dot{
+    display:inline-block;
+    width:9px;height:9px;
+    border-radius:2px;
+    margin-right:5px;
+}
+
+.room-info h3{font-size:15px;margin-bottom:8px}
+.room-info p{font-size:11px;line-height:1.7;color:var(--muted)}
+.room-info .info-line{
+    padding:11px 0;
+    border-bottom:1px solid var(--border);
+    font-size:10px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+.room-info .info-line strong{color:var(--text)}
+
+.room-symbol{
+    font-size:29px;
+    margin-bottom:15px;
+}
+
+.system-list{display:flex;flex-direction:column;gap:10px}
+
+.system-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    background:#243329;
+    border-radius:9px;
+}
+
+.system-info{display:flex;align-items:center;gap:10px;min-width:0}
+.system-icon{
+    width:35px;height:35px;
+    display:grid;place-items:center;
+    background:#334938;
+    border-radius:9px;
+    font-size:17px;
+    flex-shrink:0;
+}
+.system-info strong{font-size:10px;display:block}
+.system-info small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+
+.switch{
+    width:36px;height:20px;
+    background:#526052;
+    border-radius:20px;
+    position:relative;
+    border:0;
+    flex-shrink:0;
+    transition:.2s;
+}
+
+.switch::after{
+    content:"";
+    width:14px;height:14px;
+    position:absolute;
+    left:3px;top:3px;
+    border-radius:50%;
+    background:white;
+    transition:.2s;
+}
+
+.switch.on{background:#63b779}
+.switch.on::after{left:19px}
+
+.bottom-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.metric-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    font-size:10px;
+}
+
+.metric-row:last-child{border:0}
+.metric-row span{color:var(--muted)}
+.metric-row strong{font-size:11px}
+
+.progress{
+    height:7px;
+    background:#354438;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:9px;
+}
+.progress div{height:100%;background:var(--green);border-radius:10px}
+
+.primary-btn,.secondary-btn{
+    border:0;
+    border-radius:8px;
+    padding:10px 13px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.primary-btn{background:var(--green);color:#183020}
+.primary-btn:hover{background:#a3e4ad}
+.secondary-btn{background:#344338;color:var(--text)}
+.primary-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.page-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+}
+.page-title h2{font-size:19px}
+.page-title p{font-size:10px;color:var(--muted);margin-top:5px}
+
+.device-grid,.material-grid,.knowledge-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:13px;
+}
+
+.device-card h3,.material-card h3,.knowledge-card h3{
+    font-size:13px;margin:10px 0 8px;
+}
+.device-card p,.material-card p,.knowledge-card p{
+    color:var(--muted);font-size:10px;line-height:1.8;
+}
+
+.device-icon{font-size:26px}
+
+.material-card{display:flex;flex-direction:column}
+.material-card .primary-btn{margin-top:auto}
+.material-card .material-value{font-size:20px;font-weight:800;margin:14px 0 7px}
+.material-card.selected-material{border-color:var(--green)}
+
+.comparison-result{
+    margin-top:15px;
+    padding:17px;
+    border-radius:11px;
+    background:#25392b;
+    border:1px solid #4b7050;
+}
+.comparison-result h3{font-size:13px;margin-bottom:7px}
+.comparison-result p{font-size:10px;color:#c2d7c5;line-height:1.8}
+
+.architecture-banner{
+    background:linear-gradient(120deg,#263e2b,#263a3d);
+    border:1px solid #43634a;
+    padding:22px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+.architecture-banner h2{font-size:17px;margin-bottom:8px}
+.architecture-banner p{font-size:11px;line-height:1.8;color:#c2d5c4;max-width:750px}
+
+.knowledge-card{min-height:155px}
+.knowledge-icon{font-size:25px}
+
+.mobile-nav{display:none}
+
+.toast{
+    position:fixed;
+    z-index:2000;
+    bottom:25px;
+    right:25px;
+    background:#304b35;
+    color:#d9f4df;
+    padding:13px 17px;
+    border-radius:9px;
+    font-size:11px;
+    opacity:0;
+    transform:translateY(10px);
+    pointer-events:none;
+    transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:1100px){
+    .sidebar{width:205px}
+    .main{padding:23px 18px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .content-grid{grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr)}
+    .device-grid,.material-grid,.knowledge-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:750px){
+    .app{display:block}
+    .sidebar{display:none}
+    .main{padding:15px 12px 90px}
+    .mobile-header{display:flex}
+    .topbar{margin-bottom:18px}
+    .topbar h1{font-size:18px}
+    .topbar p{font-size:10px}
+    .project-tag{font-size:9px;padding:7px}
+    .content-grid,.bottom-grid{grid-template-columns:1fr}
+    .content-grid{gap:12px}
+    .stats{gap:9px}
+    .card{padding:13px}
+    .stat-value{font-size:21px}
+    .plan-wrap{overflow-x:auto;padding:10px}
+    #floorplan{width:600px;max-height:none}
+    .device-grid,.material-grid,.knowledge-grid{grid-template-columns:1fr 1fr}
+    .page-title h2{font-size:16px}
+    .mobile-nav{
+        display:flex;
+        position:fixed;
+        z-index:500;
+        bottom:0;left:0;right:0;
+        justify-content:space-around;
+        background:#17231bf5;
+        border-top:1px solid var(--border);
+        padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+    }
+    .mobile-nav button{
+        border:0;background:transparent;color:var(--muted);
+        display:grid;justify-items:center;gap:4px;font-size:9px;
+    }
+    .mobile-nav button span{font-size:18px}
+    .mobile-nav button.active{color:var(--green)}
+}
+
+@media(max-width:420px){
+    .device-grid,.material-grid,.knowledge-grid{grid-template-columns:1fr}
+    .stats .card{padding:11px}
+    .stat-value{font-size:19px}
+    .page-title{align-items:flex-start}
+    .page-title .primary-btn{padding:9px;font-size:9px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">G</div>
+        <div>
+            <strong>Glória Sustentável</strong>
+            <small>CONSTRUÇÃO INTELIGENTE</small>
+        </div>
+    </div>
+
+    <div class="nav-label">PROJETO</div>
+    <button class="nav-btn active" data-page="dashboard"><span>▦</span> Visão geral</button>
+    <button class="nav-btn" data-page="planta"><span>▤</span> Planta interativa</button>
+    <button class="nav-btn" data-page="dispositivos"><span>☀</span> Sistemas sustentáveis</button>
+    <button class="nav-btn" data-page="materiais"><span>◈</span> Soluções construtivas</button>
+
+    <div class="nav-label">ESTUDO</div>
+    <button class="nav-btn" data-page="impactos"><span>♧</span> Impactos ambientais</button>
+    <button class="nav-btn" data-page="normas"><span>⌘</span> Normas e representação</button>
+
+    <div class="sidebar-bottom">
+        Projeto acadêmico<br>
+        Inteligência espacial<br>
+        <span style="color:var(--green)">Versão 0.1.0</span>
+    </div>
+</aside>
+
+<main class="main">
+
+<div class="mobile-header">
+    <div class="mobile-brand">
+        <div class="brand-icon">G</div>
+        Glória Sustentável
+    </div>
+    <span style="color:var(--green);font-size:10px">● Projeto ativo</span>
+</div>
+
+<header class="topbar">
+    <div>
+        <h1 id="page-heading">Construção inteligente</h1>
+        <p>Arquitetura sustentável e planejamento de espaços comunitários.</p>
+    </div>
+    <span class="project-tag">PROJETO 03 · INTELIGÊNCIA ESPACIAL</span>
+</header>
+
+<!-- DASHBOARD -->
+<section class="section active" id="dashboard">
+
+    <div class="stats">
+        <div class="card">
+            <div class="stat-label">Sistemas sustentáveis ativos</div>
+            <div class="stat-value" id="active-systems">2</div>
+            <div class="stat-foot">Dispositivos configurados</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Ambientes da edificação</div>
+            <div class="stat-value">6</div>
+            <div class="stat-foot">Espaços planejados</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Área construída estimada</div>
+            <div class="stat-value">180 m²</div>
+            <div class="stat-foot">Projeto demonstrativo</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Soluções selecionadas</div>
+            <div class="stat-value" id="active-solutions">2</div>
+            <div class="stat-foot">Tecnologias aplicadas</div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <div class="card floor-card">
+            <div class="floor-header">
+                <div class="card-heading">
+                    <div>
+                        <h2>Planta baixa interativa</h2>
+                        <p>Selecione um ambiente para consultar suas características.</p>
+                    </div>
+                    <button class="secondary-btn" onclick="navigate('planta')">Expandir</button>
+                </div>
+            </div>
+            <div class="plan-wrap">
+                <svg id="floorplan" viewBox="0 0 650 420" role="img" aria-label="Planta baixa interativa de uma edificação comunitária">
+                    <defs>
+                        <marker id="airArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L6,3 z" fill="#2798c4"/>
+                        </marker>
+                    </defs>
+
+                    <!-- terreno e jardim -->
+                    <rect x="10" y="10" width="630" height="400" fill="#e6e9d9" rx="5"/>
+                    <path d="M25 30 L625 30 L625 390 L25 390 Z" fill="#dce4d2" stroke="#9da994" stroke-dasharray="5 5"/>
+
+                    <!-- edifício -->
+                    <g id="building">
+                        <rect x="55" y="70" width="540" height="275" fill="#b9bcae" stroke="#29372d" stroke-width="10"/>
+
+                        <!-- ambientes -->
+                        <rect class="room selected" data-room="sala" x="60" y="75" width="225" height="155"/>
+                        <rect class="room" data-room="cozinha" x="290" y="75" width="150" height="155"/>
+                        <rect class="room" data-room="sanitario" x="445" y="75" width="145" height="95"/>
+                        <rect class="room" data-room="circulacao" x="445" y="175" width="145" height="55"/>
+                        <rect class="room" data-room="oficina" x="60" y="235" width="245" height="105"/>
+                        <rect class="room" data-room="multiuso" x="310" y="235" width="280" height="105"/>
+
+                        <!-- paredes -->
+                        <path class="plan-wall" d="M287 75 V230 M442 75 V230 M442 170 H590 M307 230 V340"/>
+                        <path class="plan-thin" d="M60 230 H590"/>
+
+                        <!-- portas -->
+                        <path d="M285 190 Q285 215 260 215" stroke="#b9bcae" stroke-width="7" fill="none"/>
+                        <path d="M440 130 Q415 130 415 155" stroke="#b9bcae" stroke-width="7" fill="none"/>
+                        <path d="M305 280 Q305 305 330 305" stroke="#b9bcae" stroke-width="7" fill="none"/>
+
+                        <!-- janelas -->
+                        <path d="M105 70 H165 M350 70 H400 M95 345 H160 M480 345 H545"
+                              stroke="#4a9bb2" stroke-width="8"/>
+                        <path d="M55 120 V175 M595 270 V320" stroke="#4a9bb2" stroke-width="8"/>
+
+                        <!-- labels -->
+                        <text class="room-label" x="170" y="145">SALA COMUNITÁRIA</text>
+                        <text class="room-area" x="170" y="164">45 m²</text>
+                        <text class="room-label" x="365" y="145">COZINHA</text>
+                        <text class="room-area" x="365" y="164">30 m²</text>
+                        <text class="room-label" x="517" y="117">SANITÁRIO</text>
+                        <text class="room-area" x="517" y="135">18 m²</text>
+                        <text class="room-label" x="517" y="207">CIRCULAÇÃO</text>
+                        <text class="room-area" x="517" y="220">12 m²</text>
+                        <text class="room-label" x="180" y="285">OFICINA</text>
+                        <text class="room-area" x="180" y="303">30 m²</text>
+                        <text class="room-label" x="450" y="285">ESPAÇO MULTIUSO</text>
+                        <text class="room-area" x="450" y="303">45 m²</text>
+                    </g>
+
+                    <!-- painéis solares -->
+                    <g id="solar-overlay" style="display:none">
+                        <rect class="solar-panel" x="75" y="40" width="85" height="23" rx="2"/>
+                        <rect class="solar-panel" x="166" y="40" width="85" height="23" rx="2"/>
+                        <rect class="solar-panel" x="257" y="40" width="85" height="23" rx="2"/>
+                        <rect class="solar-panel" x="348" y="40" width="85" height="23" rx="2"/>
+                        <rect class="solar-panel" x="439" y="40" width="85" height="23" rx="2"/>
+                        <path class="solar-grid" d="M118 40 V63 M209 40 V63 M300 40 V63 M391 40 V63 M482 40 V63 M75 51 H524"/>
+                        <text x="300" y="25" text-anchor="middle" font-size="10" fill="#315b69" font-weight="bold">PAINÉIS FOTOVOLTAICOS</text>
+                    </g>
+
+                    <!-- cisterna -->
+                    <g id="cistern-overlay" style="display:none">
+                        <rect x="525" y="352" width="65" height="36" rx="5" fill="#4c91a7" stroke="#245a6d" stroke-width="2"/>
+                        <path d="M535 363 Q550 354 565 363 T585 363" stroke="#d5f1f4" fill="none" stroke-width="2"/>
+                        <text x="557" y="400" text-anchor="middle" font-size="9" fill="#315e69" font-weight="bold">CISTERNA</text>
+                        <path d="M510 345 V370 H525" fill="none" stroke="#4c91a7" stroke-width="3" stroke-dasharray="4 3"/>
+                    </g>
+
+                    <!-- ventilação -->
+                    <g id="air-overlay" style="display:none">
+                        <path class="air-arrow" d="M25 145 H135"/>
+                        <path class="air-arrow" d="M135 145 H260"/>
+                        <path class="air-arrow" d="M270 260 H390"/>
+                        <path class="air-arrow" d="M390 260 H625"/>
+                        <text x="170" y="125" fill="#1886ae" font-size="10" font-weight="bold">VENTILAÇÃO CRUZADA</text>
+                    </g>
+
+                    <!-- vegetação -->
+                    <g fill="#82a978" opacity=".9">
+                        <circle cx="38" cy="70" r="17"/>
+                        <circle cx="615" cy="55" r="20"/>
+                        <circle cx="35" cy="365" r="20"/>
+                        <circle cx="610" cy="365" r="18"/>
+                    </g>
+                    <g stroke="#796f50" stroke-width="3">
+                        <path d="M38 85 V110 M615 75 V110 M35 380 V400 M610 380 V400"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="plan-legend">
+                <span><i class="legend-dot" style="background:#b9d9ae"></i>Ambientes</span>
+                <span><i class="legend-dot" style="background:#305c70"></i>Energia solar</span>
+                <span><i class="legend-dot" style="background:#2798c4"></i>Fluxo de ar</span>
+                <span><i class="legend-dot" style="background:#4c91a7"></i>Água pluvial</span>
+            </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:15px">
+            <div class="card room-info" id="room-info">
+                <div class="card-heading"><h2>Ambiente selecionado</h2><small>PLANTA</small></div>
+                <div class="room-symbol" id="room-symbol">🏛️</div>
+                <h3 id="room-name">Sala comunitária</h3>
+                <p id="room-description">Espaço destinado a reuniões, atividades coletivas e integração dos moradores.</p>
+                <div class="info-line"><span>Área</span><strong id="room-area">45 m²</strong></div>
+                <div class="info-line"><span>Iluminação</span><strong id="room-light">Natural e artificial</strong></div>
+                <div class="info-line"><span>Ventilação</span><strong id="room-air">Cruzada</strong></div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading"><h2>Sistemas sustentáveis</h2><small>CONTROLE</small></div>
+                <div class="system-list">
+                    <div class="system-item">
+                        <div class="system-info"><div class="system-icon">☀️</div><div><strong>Painéis solares</strong><small>Energia fotovoltaica</small></div></div>
+                        <button class="switch" id="switch-solar" aria-label="Ativar painéis solares" aria-pressed="false" onclick="toggleSystem('solar')"></button>
+                    </div>
+                    <div class="system-item">
+                        <div class="system-info"><div class="system-icon">💧</div><div><strong>Cisterna</strong><small>Captação de chuva</small></div></div>
+                        <button class="switch" id="switch-cistern" aria-label="Ativar cisterna" aria-pressed="false" onclick="toggleSystem('cistern')"></button>
+                    </div>
+                    <div class="system-item">
+                        <div class="system-info"><div class="system-icon">🌬️</div><div><strong>Ventilação cruzada</strong><small>Circulação natural do ar</small></div></div>
+                        <button class="switch" id="switch-air" aria-label="Ativar ventilação cruzada" aria-pressed="false" onclick="toggleSystem('air')"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-grid">
+        <div class="card">
+            <div class="card-heading"><h2>Indicadores do projeto</h2><small>SIMULAÇÃO</small></div>
+            <div class="metric-row"><span>Energia fotovoltaica</span><strong id="energy-indicator">Desativada</strong></div>
+            <div class="metric-row"><span>Captação de água</span><strong id="water-indicator">Desativada</strong></div>
+            <div class="metric-row"><span>Ventilação natural</span><strong id="air-indicator">Desativada</strong></div>
+            <div class="metric-row"><span>Soluções ativas</span><strong id="solution-indicator">0 de 3</strong></div>
+        </div>
+        <div class="card">
+            <div class="card-heading"><h2>Resumo da edificação</h2></div>
+            <div class="metric-row"><span>Tipologia</span><strong>Comunitária</strong></div>
+            <div class="metric-row"><span>Pavimentos</span><strong>1</strong></div>
+            <div class="metric-row"><span>Ambientes</span><strong>6</strong></div>
+            <div class="metric-row"><span>Área estimada</span><strong>180 m²</strong></div>
+            <button class="primary-btn" style="width:100%;margin-top:15px" onclick="navigate('planta')">Explorar edificação</button>
+        </div>
+    </div>
+</section>
+
+<!-- PLANTA -->
+<section class="section" id="planta">
+    <div class="page-title">
+        <div><h2>Planta baixa interativa</h2><p>Explore os espaços e configure os elementos da edificação.</p></div>
+        <button class="primary-btn" onclick="resetProject()">↻ Restaurar projeto</button>
+    </div>
+    <div class="card floor-card">
+        <div class="floor-header">
+            <div class="card-heading">
+                <div><h2>Projeto arquitetônico — Planta esquemática</h2><p>Selecione qualquer ambiente para consultar seus detalhes.</p></div>
+                <small>ESCALA CONCEITUAL</small>
+            </div>
+        </div>
+        <div class="floor-toolbar">
+            <button class="tool-chip active" onclick="setPlanMode('rooms',this)">Ambientes</button>
+            <button class="tool-chip" onclick="setPlanMode('solar',this)">Painéis solares</button>
+            <button class="tool-chip" onclick="setPlanMode('cistern',this)">Cisterna</button>
+            <button class="tool-chip" onclick="setPlanMode('air',this)">Ventilação</button>
+        </div>
+        <div class="plan-wrap" style="overflow-x:auto">
+            <svg id="floorplan-large" viewBox="0 0 650 420" role="img" aria-label="Planta arquitetônica ampliada"></svg>
+        </div>
+        <div class="plan-legend">
+            <span>Selecione os cômodos e altere os dispositivos nos controles.</span>
+        </div>
+    </div>
+    <div class="card room-info" style="margin-top:15px">
+        <div class="card-heading"><h2>Informações do ambiente</h2><small>DETALHAMENTO</small></div>
+        <div style="display:flex;align-items:center;gap:15px">
+            <div class="room-symbol" id="room-symbol-large">🏛️</div>
+            <div><h3 id="room-name-large">Sala comunitária</h3><p id="room-description-large">Espaço de integração da comunidade.</p></div>
+        </div>
+        <div class="metric-row"><span>Área</span><strong id="room-area-large">45 m²</strong></div>
+    </div>
+</section>
+
+<!-- DISPOSITIVOS -->
+<section class="section" id="dispositivos">
+    <div class="page-title">
+        <div><h2>Sistemas sustentáveis</h2><p>Ative dispositivos e observe sua representação na planta.</p></div>
+    </div>
+    <div class="device-grid">
+        <div class="card device-card">
+            <div class="device-icon">☀️</div>
+            <h3>Painéis fotovoltaicos</h3>
+            <p>Representação de módulos solares no telhado para conversão da radiação solar em energia elétrica.</p>
+            <div class="metric-row"><span>Quantidade demonstrativa</span><strong>10 módulos</strong></div>
+            <button class="primary-btn" id="device-solar-btn" style="width:100%;margin-top:12px" onclick="toggleSystem('solar')">Ativar sistema</button>
+        </div>
+        <div class="card device-card">
+            <div class="device-icon">💧</div>
+            <h3>Cisterna pluvial</h3>
+            <p>Reservatório para armazenamento de água da chuva, com potencial de utilização em atividades não potáveis após tratamento e dimensionamento adequados.</p>
+            <div class="metric-row"><span>Capacidade ilustrativa</span><strong>5.000 L</strong></div>
+            <button class="primary-btn" id="device-cistern-btn" style="width:100%;margin-top:12px" onclick="toggleSystem('cistern')">Ativar sistema</button>
+        </div>
+        <div class="card device-card">
+            <div class="device-icon">🌬️</div>
+            <h3>Ventilação cruzada</h3>
+            <p>Representação do movimento do ar por aberturas posicionadas em fachadas distintas, favorecendo a ventilação natural.</p>
+            <div class="metric-row"><span>Estratégia</span><strong>Natural</strong></div>
+            <button class="primary-btn" id="device-air-btn" style="width:100%;margin-top:12px" onclick="toggleSystem('air')">Ativar sistema</button>
+        </div>
+    </div>
+    <div class="card" style="margin-top:15px">
+        <div class="card-heading"><h2>Configuração dos sistemas</h2></div>
+        <div class="system-list" id="device-controls"></div>
+    </div>
+</section>
+
+<!-- MATERIAIS -->
+<section class="section" id="materiais">
+    <div class="page-title">
+        <div><h2>Soluções construtivas</h2><p>Compare alternativas de materiais e estratégias de construção.</p></div>
+    </div>
+    <div class="material-grid" id="material-grid"></div>
+    <div class="comparison-result" id="comparison-result">
+        <h3>Comparação de soluções</h3>
+        <p>Selecione uma solução para conhecer suas características e possíveis aplicações no projeto.</p>
+    </div>
+</section>
+
+<!-- IMPACTOS -->
+<section class="section" id="impactos">
+    <div class="page-title">
+        <div><h2>Impactos ambientais</h2><p>Entenda a relação entre escolhas arquitetônicas e sustentabilidade.</p></div>
+    </div>
+    <div class="architecture-banner">
+        <h2>Construir considerando o ambiente.</h2>
+        <p>O projeto sustentável busca reduzir impactos ambientais durante a construção e a utilização da edificação, considerando consumo de recursos, eficiência energética, água, conforto ambiental e durabilidade.</p>
+    </div>
+    <div class="knowledge-grid">
+        <div class="card knowledge-card"><div class="knowledge-icon">☀️</div><h3>Energia</h3><p>O aproveitamento da energia solar pode contribuir para reduzir a dependência de fontes convencionais de eletricidade.</p></div>
+        <div class="card knowledge-card"><div class="knowledge-icon">💧</div><h3>Recursos hídricos</h3><p>A captação de água pluvial pode reduzir a demanda por água potável em usos compatíveis.</p></div>
+        <div class="card knowledge-card"><div class="knowledge-icon">🌬️</div><h3>Conforto térmico</h3><p>Ventilação natural, sombreamento e orientação arquitetônica podem contribuir para o conforto dos ocupantes.</p></div>
+        <div class="card knowledge-card"><div class="knowledge-icon">🌳</div><h3>Vegetação</h3><p>Áreas verdes podem contribuir para o microclima, a biodiversidade e a qualidade dos espaços comunitários.</p></div>
+        <div class="card knowledge-card"><div class="knowledge-icon">♻️</div><h3>Materiais</h3><p>A seleção de materiais considera origem, durabilidade, manutenção, transporte e possibilidades de reaproveitamento.</p></div>
+        <div class="card knowledge-card"><div class="knowledge-icon">🏗️</div><h3>Ciclo de vida</h3><p>A análise ambiental considera as etapas de produção, construção, operação, manutenção e fim de vida.</p></div>
+    </div>
+</section>
+
+<!-- NORMAS -->
+<section class="section" id="normas">
+    <div class="page-title">
+        <div><h2>Normas e representação técnica</h2><p>Fundamentos para o desenvolvimento de projetos arquitetônicos.</p></div>
+    </div>
+    <div class="knowledge-grid">
+        <div class="card knowledge-card">
+            <div class="knowledge-icon">📐</div>
+            <h3>Representação técnica</h3>
+            <p>Plantas, cortes, fachadas, cotas, escalas, símbolos e legendas permitem comunicar graficamente as características do projeto.</p>
+        </div>
+        <div class="card knowledge-card">
+            <div class="knowledge-icon">📏</div>
+            <h3>ABNT NBR 6492</h3>
+            <p>Referência para representação de projetos arquitetônicos, incluindo convenções e elementos gráficos. Consulte a edição vigente.</p>
+        </div>
+        <div class="card knowledge-card">
+            <div class="knowledge-icon">♿</div>
+            <h3>ABNT NBR 9050</h3>
+            <p>Referência para acessibilidade em edificações, mobiliário, espaços e equipamentos urbanos. A aplicação depende das condições do projeto.</p>
+        </div>
+        <div class="card knowledge-card">
+            <div class="knowledge-icon">🌱</div>
+            <h3>Desempenho ambiental</h3>
+            <p>O projeto deve avaliar conforto, eficiência, durabilidade e impactos ambientais de acordo com os requisitos aplicáveis.</p>
+        </div>
+        <div class="card knowledge-card">
+            <div class="knowledge-icon">🧱</div>
+            <h3>Sistemas construtivos</h3>
+            <p>As soluções estruturais e construtivas devem ser compatíveis com os requisitos técnicos, de segurança e de desempenho.</p>
+        </div>
+        <div class="card knowledge-card">
+            <div class="knowledge-icon">📋</div>
+            <h3>Documentação</h3>
+            <p>Projetos executivos, memoriais, especificações e documentos técnicos devem ser preparados por profissionais habilitados quando exigido.</p>
+        </div>
+    </div>
+    <div class="comparison-result">
+        <h3>Observação acadêmica</h3>
+        <p>Esta aplicação utiliza uma planta esquemática e parâmetros ilustrativos. Ela não representa um projeto executivo, não possui dimensionamento estrutural e não substitui verificações normativas, aprovações ou responsabilidade técnica profissional.</p>
+    </div>
+</section>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+    <button class="active" data-page="dashboard"><span>▦</span>Início</button>
+    <button data-page="planta"><span>▤</span>Planta</button>
+    <button data-page="dispositivos"><span>☀</span>Sistemas</button>
+    <button data-page="materiais"><span>◈</span>Materiais</button>
+    <button data-page="impactos"><span>♧</span>Impactos</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ========================================
+// DADOS DO PROJETO
+// ========================================
+
+const defaultSystems = {
+    solar:true,
+    cistern:false,
+    air:true
+};
+
+const rooms = {
+    sala:{
+        name:"Sala comunitária",
+        area:45,
+        symbol:"🏛️",
+        description:"Espaço destinado a reuniões, atividades coletivas, oficinas e integração dos moradores.",
+        light:"Natural e artificial",
+        air:"Cruzada"
+    },
+    cozinha:{
+        name:"Cozinha",
+        area:30,
+        symbol:"🍽️",
+        description:"Ambiente de apoio para atividades comunitárias, preparo de alimentos e convivência.",
+        light:"Natural e artificial",
+        air:"Natural"
+    },
+    sanitario:{
+        name:"Sanitário",
+        area:18,
+        symbol:"🚻",
+        description:"Espaço de apoio com instalações sanitárias e previsão de condições de acessibilidade.",
+        light:"Natural e artificial",
+        air:"Natural"
+    },
+    circulacao:{
+        name:"Circulação",
+        area:12,
+        symbol:"🚶",
+        description:"Área de conexão entre os ambientes, organizada para permitir deslocamentos seguros.",
+        light:"Natural",
+        air:"Natural"
+    },
+    oficina:{
+        name:"Oficina",
+        area:30,
+        symbol:"🔧",
+        description:"Ambiente destinado a atividades educativas, oficinas e desenvolvimento de projetos.",
+        light:"Natural e artificial",
+        air:"Cruzada"
+    },
+    multiuso:{
+        name:"Espaço multiuso",
+        area:45,
+        symbol:"👥",
+        description:"Espaço flexível para eventos, atividades culturais, reuniões e ações comunitárias.",
+        light:"Natural e artificial",
+        air:"Cruzada"
+    }
+};
+
+const materials = [
+    {
+        id:"tijolo",
+        name:"Alvenaria convencional",
+        icon:"🧱",
+        value:"Tradicional",
+        description:"Sistema amplamente utilizado, com blocos e argamassa. Sua avaliação ambiental depende da origem dos materiais, execução, transporte e desempenho.",
+        advantage:"Disponibilidade e familiaridade construtiva.",
+        attention:"Pode apresentar maior geração de resíduos e demanda de materiais."
+    },
+    {
+        id:"solo",
+        name:"Solo-cimento",
+        icon:"🌍",
+        value:"Alternativa",
+        description:"Blocos produzidos com solo, cimento e água, conforme especificação técnica e controle de produção.",
+        advantage:"Possibilidade de racionalização da execução e redução de desperdícios.",
+        attention:"Exige controle de composição, resistência, umidade e execução."
+    },
+    {
+        id:"madeira",
+        name:"Madeira de origem responsável",
+        icon:"🌳",
+        value:"Renovável",
+        description:"Sistema que utiliza madeira proveniente de manejo responsável, com projeto adequado e proteção contra agentes de degradação.",
+        advantage:"Material renovável e potencial de menor energia incorporada.",
+        attention:"Exige especificação, proteção, manutenção e controle de origem."
+    },
+    {
+        id:"telhado",
+        name:"Cobertura verde",
+        icon:"🌿",
+        value:"Bioclimática",
+        description:"Cobertura com vegetação e camadas específicas de impermeabilização, drenagem e substrato.",
+        advantage:"Pode contribuir para o conforto térmico e retenção de águas pluviais.",
+        attention:"Exige avaliação estrutural, impermeabilização e manutenção."
+    },
+    {
+        id:"bambu",
+        name:"Bambu tratado",
+        icon:"🎋",
+        value:"Renovável",
+        description:"Material vegetal que pode integrar sistemas construtivos projetados especificamente para suas propriedades.",
+        advantage:"Crescimento relativamente rápido e potencial renovável.",
+        attention:"Exige tratamento, detalhamento de ligações e proteção contra umidade."
+    },
+    {
+        id:"vidro",
+        name:"Vidro de controle solar",
+        icon:"🪟",
+        value:"Eficiência",
+        description:"Soluções de envidraçamento que controlam a entrada de radiação e iluminação conforme as especificações do produto.",
+        advantage:"Pode melhorar a iluminação natural e controlar ganhos solares.",
+        attention:"Desempenho depende de orientação, especificação e sombreamento."
+    }
+];
+
+let systems = JSON.parse(localStorage.getItem("gloriaSustentavelSystems")) || {...defaultSystems};
+let selectedRoom = "sala";
+let selectedMaterial = null;
+
+function saveProject(){
+    localStorage.setItem("gloriaSustentavelSystems",JSON.stringify(systems));
+}
+
+// ========================================
+// SEGURANÇA DE TEXTO
+// ========================================
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[char]);
+}
+
+// ========================================
+// NAVEGAÇÃO
+// ========================================
+
+const pageTitles = {
+    dashboard:"Construção inteligente",
+    planta:"Planta arquitetônica",
+    dispositivos:"Sistemas sustentáveis",
+    materiais:"Soluções construtivas",
+    impactos:"Impactos ambientais",
+    normas:"Normas e representação técnica"
+};
+
+function navigate(page){
+    document.querySelectorAll(".section").forEach(section=>section.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll("[data-page]").forEach(button=>{
+        button.classList.toggle("active",button.dataset.page===page);
+    });
+
+    document.getElementById("page-heading").textContent=pageTitles[page];
+    window.scrollTo({top:0,behavior:"smooth"});
+
+    if(page==="planta") renderLargePlan();
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+    button.addEventListener("click",()=>navigate(button.dataset.page));
+});
+
+// ========================================
+// PLANTA E AMBIENTES
+// ========================================
+
+function selectRoom(id){
+    if(!rooms[id]) return;
+    selectedRoom=id;
+
+    document.querySelectorAll(".room").forEach(room=>{
+        room.classList.toggle("selected",room.dataset.room===id);
+    });
+
+    const room=rooms[id];
+
+    document.getElementById("room-symbol").textContent=room.symbol;
+    document.getElementById("room-name").textContent=room.name;
+    document.getElementById("room-description").textContent=room.description;
+    document.getElementById("room-area").textContent=room.area+" m²";
+    document.getElementById("room-light").textContent=room.light;
+    document.getElementById("room-air").textContent=systems.air ? room.air : "Não configurada";
+
+    document.getElementById("room-symbol-large").textContent=room.symbol;
+    document.getElementById("room-name-large").textContent=room.name;
+    document.getElementById("room-description-large").textContent=room.description;
+    document.getElementById("room-area-large").textContent=room.area+" m²";
+
+    document.querySelectorAll("#floorplan-large .room").forEach(element=>{
+        element.classList.toggle("selected",element.dataset.room===id);
+    });
+}
+
+function attachRoomEvents(root){
+    root.querySelectorAll(".room").forEach(room=>{
+        room.addEventListener("click",()=>selectRoom(room.dataset.room));
+    });
+}
+
+function renderLargePlan(){
+    const source=document.getElementById("floorplan");
+    const target=document.getElementById("floorplan-large");
+
+    target.innerHTML=source.innerHTML;
+    target.setAttribute("viewBox","0 0 650 420");
+    attachRoomEvents(target);
+    updateOverlays();
+    selectRoom(selectedRoom);
+}
+
+attachRoomEvents(document.getElementById("floorplan"));
+selectRoom(selectedRoom);
+
+// ========================================
+// SISTEMAS SUSTENTÁVEIS
+// ========================================
+
+function toggleSystem(name){
+    systems[name]=!systems[name];
+    saveProject();
+    updateOverlays();
+    updateSystemControls();
+    updateIndicators();
+    selectRoom(selectedRoom);
+
+    const labels={
+        solar:"Painéis solares",
+        cistern:"Cisterna",
+        air:"Ventilação cruzada"
+    };
+
+    showToast(labels[name]+(systems[name]?" ativados.":" desativados."));
+}
+
+function updateOverlays(){
+    const mappings={
+        solar:"solar-overlay",
+        cistern:"cistern-overlay",
+        air:"air-overlay"
+    };
+
+    Object.entries(mappings).forEach(([key,id])=>{
+        const source=document.getElementById(id);
+        if(source) source.style.display=systems[key]?"":"none";
+
+        const target=document.querySelector("#floorplan-large #"+id);
+        if(target) target.style.display=systems[key]?"":"none";
+    });
+}
+
+function updateSystemControls(){
+    Object.keys(systems).forEach(key=>{
+        const button=document.getElementById("switch-"+key);
+        if(button){
+            button.classList.toggle("on",systems[key]);
+            button.setAttribute("aria-pressed",String(systems[key]));
+        }
+
+        const deviceButton=document.getElementById("device-"+key+"-btn");
+        if(deviceButton){
+            deviceButton.textContent=systems[key]?"Desativar sistema":"Ativar sistema";
+            deviceButton.className=systems[key]?"secondary-btn":"primary-btn";
+        }
+    });
+
+    document.getElementById("device-controls").innerHTML=`
+        ${systemControl("solar","☀️","Painéis solares","Energia fotovoltaica")}
+        ${systemControl("cistern","💧","Cisterna","Captação de água pluvial")}
+        ${systemControl("air","🌬️","Ventilação cruzada","Circulação natural do ar")}
+    `;
+}
+
+function systemControl(key,icon,name,description){
+    return `
+        <div class="system-item">
+            <div class="system-info">
+                <div class="system-icon">${icon}</div>
+                <div><strong>${name}</strong><small>${description}</small></div>
+            </div>
+            <button class="switch ${systems[key]?"on":""}"
+                aria-label="Alternar ${name}"
+                aria-pressed="${systems[key]}"
+                onclick="toggleSystem('${key}')"></button>
+        </div>
+    `;
+}
+
+// ========================================
+// INDICADORES
+// ========================================
+
+function updateIndicators(){
+    const active=Object.values(systems).filter(Boolean).length;
+
+    document.getElementById("active-systems").textContent=active;
+    document.getElementById("active-solutions").textContent=active;
+
+    document.getElementById("energy-indicator").textContent=systems.solar?"Ativa":"Desativada";
+    document.getElementById("water-indicator").textContent=systems.cistern?"Ativa":"Desativada";
+    document.getElementById("air-indicator").textContent=systems.air?"Ativa":"Desativada";
+    document.getElementById("solution-indicator").textContent=active+" de 3";
+}
+
+// ========================================
+// FERRAMENTAS DA PLANTA
+// ========================================
+
+function setPlanMode(mode,button){
+    document.querySelectorAll(".tool-chip").forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+
+    if(mode==="rooms"){
+        selectRoom(selectedRoom);
+        showToast("Selecione um cômodo na planta.");
+        return;
+    }
+
+    const names={
+        solar:"Painéis fotovoltaicos",
+        cistern:"Sistema de captação de água",
+        air:"Ventilação cruzada"
+    };
+
+    showToast(names[mode]+(systems[mode]?" já está representado.":" está desativado. Ative nos controles."));
+}
+
+// ========================================
+// COMPARAÇÃO DE MATERIAIS
+// ========================================
+
+function renderMaterials(){
+    document.getElementById("material-grid").innerHTML=materials.map(material=>`
+        <div class="card material-card ${selectedMaterial===material.id?"selected-material":""}">
+            <div class="device-icon">${material.icon}</div>
+            <h3>${material.name}</h3>
+            <div class="material-value">${material.value}</div>
+            <p>${material.description}</p>
+            <button class="secondary-btn" style="width:100%;margin-top:15px"
+                onclick="compareMaterial('${material.id}')">Comparar solução</button>
+        </div>
+    `).join("");
+}
+
+function compareMaterial(id){
+    selectedMaterial=id;
+    const material=materials.find(item=>item.id===id);
+    if(!material) return;
+
+    document.getElementById("comparison-result").innerHTML=`
+        <h3>${material.icon} ${escapeHTML(material.name)}</h3>
+        <p>${escapeHTML(material.description)}</p>
+        <div class="metric-row"><span>Potencial benefício</span><strong>${escapeHTML(material.advantage)}</strong></div>
+        <div class="metric-row"><span>Ponto de atenção</span><strong>${escapeHTML(material.attention)}</strong></div>
+        <p style="margin-top:12px">A seleção é conceitual. O desempenho real depende de especificações, projeto, condições locais e análise técnica.</p>
+    `;
+
+    renderMaterials();
+    showToast("Solução selecionada para análise.");
+}
+
+// ========================================
+// RESTAURAR CONFIGURAÇÃO
+// ========================================
+
+function resetProject(){
+    systems={...defaultSystems};
+    selectedRoom="sala";
+    saveProject();
+    updateOverlays();
+    updateSystemControls();
+    updateIndicators();
+    selectRoom("sala");
+    showToast("Configuração original restaurada.");
+}
+
+// ========================================
+// NOTIFICAÇÕES
+// ========================================
+
+let toastTimeout;
+
+function showToast(message){
+    const toast=document.getElementById("toast");
+    toast.textContent=message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimeout);
+    toastTimeout=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+// ========================================
+// INICIALIZAÇÃO
+// ========================================
+
+renderLargePlan();
+renderMaterials();
+updateSystemControls();
+updateIndicators();
+updateOverlays();
+</script>
+</body>
+</html>
